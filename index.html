@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leads IA/Automatización — LATAM</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --primary:#9B6DFF; --bg:#0C0C0C; --bg2:#141414; --elevated:#222222;
+    --card:rgba(255,255,255,0.04); --text:#FFFFFF; --text-mid:rgba(255,255,255,0.80);
+    --text-muted:rgba(255,255,255,0.55); --border:rgba(255,255,255,0.08);
+    --glow:rgba(155,109,255,0.22);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    background-image:radial-gradient(ellipse 75% 65% at 50% 42%, #1e1e1e 0%, #141414 55%, #0a0a0a 100%);
+    min-height:100vh; padding:32px 16px 64px;
+  }
+  .wrap{max-width:1100px;margin:0 auto}
+  header{margin-bottom:28px}
+  h1{font-family:'Bebas Neue',system-ui,sans-serif;font-size:2.4rem;letter-spacing:.03em;margin:0 0 6px}
+  .sub{color:var(--text-muted);font-size:.95rem;line-height:1.5}
+  .stats{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 28px}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:2px;padding:14px 18px;min-width:120px}
+  .stat .n{font-size:1.6rem;font-weight:700;color:var(--primary)}
+  .stat .l{font-size:.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
+  .controls{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+  input[type=text]{
+    background:var(--elevated);border:1px solid var(--border);color:var(--text);
+    padding:10px 14px;border-radius:2px;font-size:.9rem;min-width:240px;flex:1
+  }
+  input[type=text]:focus{outline:1px solid var(--primary)}
+  .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:2px}
+  table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:820px}
+  thead th{
+    text-align:left;padding:12px 14px;background:var(--elevated);
+    color:var(--text-mid);font-weight:600;font-size:.75rem;text-transform:uppercase;
+    letter-spacing:.04em;border-bottom:1px solid var(--border);position:sticky;top:0;
+    cursor:pointer;user-select:none;white-space:nowrap;
+  }
+  thead th:hover{color:var(--primary)}
+  tbody tr{border-bottom:1px solid var(--border)}
+  tbody tr:hover{background:var(--card)}
+  td{padding:12px 14px;vertical-align:top}
+  td.user a{color:var(--primary);text-decoration:none;font-weight:600}
+  td.user a:hover{text-decoration:underline}
+  td.followers{font-variant-numeric:tabular-nums;color:var(--text)}
+  td.bio{color:var(--text-muted);max-width:320px;font-size:.8rem;line-height:1.4}
+  .badge{display:inline-block;background:var(--glow);color:var(--primary);border-radius:2px;padding:2px 8px;font-size:.7rem;margin-left:6px;vertical-align:middle}
+  footer{margin-top:28px;color:var(--text-muted);font-size:.75rem;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Leads — IA / Automatización (LATAM)</h1>
+    <div class="sub">Cuentas de Instagram que educan sobre IA/automatización a su audiencia · &gt;5,000 seguidores · español/LATAM · verificado a mano el 2026-08-19/20 · objetivo: prospección para servicio de infoproducto</div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><div class="n" id="stat-total">0</div><div class="l">Leads</div></div>
+    <div class="stat"><div class="n" id="stat-avg">0</div><div class="l">Seguidores prom.</div></div>
+    <div class="stat"><div class="n" id="stat-verified">0</div><div class="l">Verificados IG</div></div>
+  </div>
+
+  <div class="controls">
+    <input type="text" id="search" placeholder="Buscar por usuario, nombre o nicho...">
+  </div>
+
+  <div class="table-wrap">
+    <table id="leadsTable">
+      <thead>
+        <tr>
+          <th data-key="username">Usuario</th>
+          <th data-key="followers">Seguidores</th>
+          <th data-key="display_name">Nombre / Nicho</th>
+          <th data-key="bio">Bio</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    Fuente: búsqueda manual en Instagram (sesión real, sin scraping automatizado) · datos públicos de perfil (usuario, seguidores, bio) · uso interno de prospección.
+  </footer>
+</div>
+
+<script>
+const LEADS = [{"username": "ia.university", "url": "https://www.instagram.com/ia.university/", "followers": 218000, "display_name": "Cursos de inteligencia artificial en Miami y Latam IAU", "bio": "Cursos Inteligencia artificial con certificación internacional. CEO @soydavid. Hotmart Black +500K. YouTube Placa de Plata. Récord Guinness.", "niche": "cursos de IA", "country_signal": "Miami/Latam", "verified": true}, {"username": "daxuslatam", "url": "https://www.instagram.com/daxuslatam/", "followers": 321000, "display_name": "Daxus Latam | Power BI, IA, Excel, Python y más", "bio": "Todo para que te destaques en el mercado. +55 mil alumnos en Brasil y Latam. Curso Gratuito de Agentes de IA.", "niche": "cursos IA/datos, agentes IA", "country_signal": "Latam/Brasil", "verified": false}, {"username": "emot.inteligencia.artificial", "url": "https://www.instagram.com/emot.inteligencia.artificial/", "followers": 126000, "display_name": "EMOT | IA para ventas", "bio": "Especialistas en inteligencia artificial para tus procesos comerciales. MD si querés automatizar tus ventas.", "niche": "IA para ventas/automatización comercial", "country_signal": "voseo (Argentina)", "verified": false}, {"username": "ingjavierpardo", "url": "https://www.instagram.com/ingjavierpardo/", "followers": 154000, "display_name": "Ing. Javier Pardo | Automatización, IA para Constructores", "bio": "Ingeniero Civil. Construcción. IA y sistemas para constructoras, arquitectos e ingenieros.", "niche": "IA/automatización nicho construcción", "country_signal": "Colombia", "verified": false}, {"username": "miguellemus.co", "url": "https://www.instagram.com/miguellemus.co/", "followers": 167000, "display_name": "Miguel Lemus | IA y Productividad", "bio": "(ver perfil - resultado de búsqueda: IA y Productividad)", "niche": "IA y productividad", "country_signal": "", "verified": true}, {"username": "julietavalderrama21", "url": "https://www.instagram.com/julietavalderrama21/", "followers": 66000, "display_name": "Julieta Valderrama | Vender con IA", "bio": "Profesional en SST viviendo del negocio digital. Genera ingresos con IA.", "niche": "vender con IA / ingresos digitales", "country_signal": "", "verified": false}, {"username": "aprendo.ai", "url": "https://www.instagram.com/aprendo.ai/", "followers": 56000, "display_name": "Inteligencia Artificial | Aprende IA", "bio": "La mayoría te dice qué herramientas usar. Nosotros te enseñamos a pensar con IA. Curso automatiza tu negocio con Claude.", "niche": "educación IA + automatización con Claude", "country_signal": "", "verified": true}, {"username": "manurueda_", "url": "https://www.instagram.com/manurueda_/", "followers": 41000, "display_name": "Manu Rueda | Mentor de IA para negocios", "bio": "Automatiza tu negocio con IA en 30 días, desde cero. Vendí mi primera app de IA hace 2 años, inversor +15.", "niche": "mentor IA para negocios", "country_signal": "", "verified": true}, {"username": "expertosenmarca", "url": "https://www.instagram.com/expertosenmarca/", "followers": 34000, "display_name": "Marketing IA | Expertos en Marca", "bio": "IA Marketing Agency & Studio. El Marketing del Futuro. Medellín - Colombia.", "niche": "agencia marketing con IA", "country_signal": "Medellín, Colombia", "verified": false}, {"username": "maurys_alvarez_", "url": "https://www.instagram.com/maurys_alvarez_/", "followers": 31000, "display_name": "Maurys Álvarez / IA para negocios", "bio": "La IA que los grandes usan…y no te enseñan. La pruebo, la uso, te la explico.", "niche": "IA para negocios", "country_signal": "", "verified": false}, {"username": "funnelchat", "url": "https://www.instagram.com/funnelchat/", "followers": 29000, "display_name": "Funnelchat | IA y Automatizaciones en WhatsApp", "bio": "Automatización de WhatsApp, 1 a 1, grupos y comunidades. Superagentes IA. Para negocios con presencia digital.", "niche": "automatización WhatsApp con IA", "country_signal": "", "verified": false}, {"username": "emprendecondeivis", "url": "https://www.instagram.com/emprendecondeivis/", "followers": 20000, "display_name": "Deivis Rodriguez | IA Aplicada a Negocios Digitales", "bio": "Te enseño un sistema para vender productos digitales creados con IA. Sin mostrar tu rostro.", "niche": "IA aplicada a infoproductos", "country_signal": "", "verified": true}, {"username": "markdigital.conandre", "url": "https://www.instagram.com/markdigital.conandre/", "followers": 20000, "display_name": "Andre | Vender con IA", "bio": "Que tu oficina sea el mundo. Aprende a ganar dinero con IA de forma automática.", "niche": "vender con IA", "country_signal": "", "verified": false}, {"username": "lautaro.distefano", "url": "https://www.instagram.com/lautaro.distefano/", "followers": 17000, "display_name": "Lautaro Di Stefano - IA para Ventas", "bio": "Escalo y Automatizo Equipos de Venta con IA. Facturé +$5M USD con mis sistemas. Autor: Vendes o Mueres.", "niche": "IA para ventas / automatización comercial", "country_signal": "Argentina", "verified": false}, {"username": "mauro.ia.master", "url": "https://www.instagram.com/mauro.ia.master/", "followers": 14000, "display_name": "Mauro: IA para Creadores de Contenido", "bio": "Inteligencia Artificial para emprendedores y creadores de contenido.", "niche": "IA para creadores de contenido", "country_signal": "", "verified": false}, {"username": "victorpay", "url": "https://www.instagram.com/victorpay/", "followers": 13000, "display_name": "Víctor Pay | IA simple y práctica para negocios", "bio": "Me la paso nerdeando con IA. Sobre todo con Claude Code. Construyo agentes que trabajan por ti. Y te enseño a hacerlo tú.", "niche": "agentes IA + Claude Code, enseña a construir", "country_signal": "", "verified": false}, {"username": "santivelezia", "url": "https://www.instagram.com/santivelezia/", "followers": 9052, "display_name": "Santiago Vélez | Experto en IA para Emprendedores y LinkedIn", "bio": "Mentalidad emprendedora | Inteligencia Artificial | Ingeniería de Prompts. Dime que prompt necesitas por DM y te lo envío gratis.", "niche": "IA para emprendedores, prompts", "country_signal": "", "verified": true}, {"username": "sistemaia360", "url": "https://www.instagram.com/sistemaia360/", "followers": 8521, "display_name": "Aprende IA y automatización", "bio": "Educación sobre negocios digitales y tecnología. Contenido informativo.", "niche": "educación IA y automatización", "country_signal": "", "verified": false}, {"username": "ia.con.miriam", "url": "https://www.instagram.com/ia.con.miriam/", "followers": 8293, "display_name": "Miriam Ramos-Warth | IA para mentores y consultores de negocios", "bio": "(ver perfil - resultado de búsqueda: IA para mentores y consultores de negocios)", "niche": "IA para mentores/consultores", "country_signal": "", "verified": true}, {"username": "valladxres", "url": "https://www.instagram.com/valladxres/", "followers": 8725, "display_name": "Aaron Valladares | IA para Negocios", "bio": "Implemento IA en tu negocio y lo hago más eficiente automatizando procesos. Soluciones personalizadas 1:1.", "niche": "IA para negocios / automatización procesos", "country_signal": "", "verified": false}, {"username": "ia.marketing.d", "url": "https://www.instagram.com/ia.marketing.d/", "followers": 8149, "display_name": "IA Marketing | Meta Ads & Ventas", "bio": "Especialistas en adquisición de clientes. Meta Ads orientado a ventas. Embudos WhatsApp optimizados.", "niche": "IA marketing/ventas", "country_signal": "", "verified": false}, {"username": "por.contar", "url": "https://www.instagram.com/por.contar/", "followers": 7801, "display_name": "Por Contar | Agentes de IA & Capacitación de Equipos en IA", "bio": "IA para Empresas y profesionales. Te formamos y automatizamos tu empresa.", "niche": "agentes IA, capacitación", "country_signal": "", "verified": true}, {"username": "soyjuansewriter", "url": "https://www.instagram.com/soyjuansewriter/", "followers": 7710, "display_name": "Juanse | IA - Copywriting", "bio": "(ver perfil - resultado de búsqueda: IA - Copywriting)", "niche": "IA para copywriting", "country_signal": "", "verified": true}, {"username": "mydigital.click", "url": "https://www.instagram.com/mydigital.click/", "followers": 7390, "display_name": "Click Digital | Vender con IA", "bio": "Transforma ideas en ingresos usando la Inteligencia Artificial. Productos digitales + Mkt de afiliados.", "niche": "vender con IA / productos digitales", "country_signal": "", "verified": false}, {"username": "axelriveroc.ai", "url": "https://www.instagram.com/axelriveroc.ai/", "followers": 5652, "display_name": "Axel Rivero | IA para Marcas y Agencias", "bio": "(ver perfil - resultado de búsqueda: IA para Marcas y Agencias)", "niche": "IA para marcas/agencias", "country_signal": "", "verified": true}, {"username": "marketingdigitalbycamila", "url": "https://www.instagram.com/marketingdigitalbycamila/", "followers": 5115, "display_name": "Camila Rodriguez / Vender con IA / Marketing digital", "bio": "Te enseño desde 0 a crear tu negocio digital. Crea, vende y escala tus ingresos online con IA.", "niche": "vender con IA / marketing digital", "country_signal": "", "verified": false}, {"username": "cerebrodigital.ia", "url": "https://www.instagram.com/cerebrodigital.ia/", "followers": 902000, "display_name": "Inteligencia Artificial | ChatGPT | Emprendedores", "bio": "Comunidad #1 sobre IA en español. Pasa de novato a experto con herramientas de IA. Curso en Inteligencia Artificial 100% gratuito.", "niche": "comunidad/educación IA", "country_signal": "", "verified": false}, {"username": "ia.evoluciona", "url": "https://www.instagram.com/ia.evoluciona/", "followers": 623000, "display_name": "Inteligencia Artificial | IA | Noticias y tendencias", "bio": "(ver perfil - resultado de búsqueda: Noticias y tendencias de IA)", "niche": "noticias/educación IA", "country_signal": "", "verified": true}, {"username": "jheitrujillob", "url": "https://www.instagram.com/jheitrujillob/", "followers": 185000, "display_name": "Jhei Trujillo | IA | Viralidad | Negocios", "bio": "(ver perfil - resultado de búsqueda: IA | Viralidad | Negocios)", "niche": "IA para negocios/contenido viral", "country_signal": "", "verified": true}, {"username": "isa.munuzuri", "url": "https://www.instagram.com/isa.munuzuri/", "followers": 47400, "display_name": "Isa Muñuzuri | Negocios Digitales - IA", "bio": "(ver perfil - resultado de búsqueda: Negocios Digitales - IA)", "niche": "negocios digitales con IA", "country_signal": "", "verified": true}, {"username": "silduboscq", "url": "https://www.instagram.com/silduboscq/", "followers": 20400, "display_name": "Sil Duboscq | IA práctica + Negocio Digital", "bio": "(ver perfil - resultado de búsqueda: IA práctica + Negocio Digital)", "niche": "IA práctica para negocio digital", "country_signal": "", "verified": true}, {"username": "arquitectosfonseca", "url": "https://www.instagram.com/arquitectosfonseca/", "followers": 19000, "display_name": "Cursos Render | Revit | IA para Arquitectos", "bio": "Render & IA para Arquitectos. +10.000 alumnos aprendiendo. Revit, 3Ds Max, Corona.", "niche": "IA aplicada nicho arquitectura", "country_signal": "", "verified": true}, {"username": "juanlafaurie.ia", "url": "https://www.instagram.com/juanlafaurie.ia/", "followers": 6406, "display_name": "Juan Lafaurie | Clones de IA & Sistemas de Venta", "bio": "Ventas en automático con contenido orgánico y ADS sin grabarte. 100% de su contenido creado por su Clon Digital.", "niche": "clones/avatares IA para ventas", "country_signal": "", "verified": false}, {"username": "angie_renders", "url": "https://www.instagram.com/angie_renders/", "followers": 7677, "display_name": "Angie Studio | IA & Renders para diseñadores", "bio": "Arq. Angie Canegalli. Cursos de Inteligencia Artificial. +350 alumnos.", "niche": "IA aplicada nicho diseño/renders", "country_signal": "", "verified": true}];
+
+function fmt(n){ return n.toLocaleString('es-CO'); }
+
+function render(list){
+  const tbody = document.getElementById('tbody');
+  tbody.innerHTML = list.map(l => `
+    <tr>
+      <td class="user"><a href="${l.url}" target="_blank" rel="noopener">@${l.username}</a>${l.verified ? '<span class="badge">✓</span>' : ''}</td>
+      <td class="followers">${fmt(l.followers)}</td>
+      <td>${l.display_name}<br><span style="color:var(--text-muted);font-size:.75rem">${l.niche || ''}</span></td>
+      <td class="bio">${l.bio}</td>
+    </tr>
+  `).join('');
+}
+
+function updateStats(list){
+  document.getElementById('stat-total').textContent = list.length;
+  const avg = list.length ? Math.round(list.reduce((s,l)=>s+l.followers,0)/list.length) : 0;
+  document.getElementById('stat-avg').textContent = fmt(avg);
+  document.getElementById('stat-verified').textContent = list.filter(l=>l.verified).length;
+}
+
+let sortKey = 'followers', sortDir = -1;
+function sortAndRender(){
+  const sorted = [...LEADS].sort((a,b) => {
+    const av = a[sortKey], bv = b[sortKey];
+    if (typeof av === 'number') return (av - bv) * sortDir;
+    return String(av).localeCompare(String(bv)) * sortDir;
+  });
+  render(sorted);
+}
+
+document.querySelectorAll('th[data-key]').forEach(th => {
+  th.addEventListener('click', () => {
+    const key = th.dataset.key;
+    sortDir = (sortKey === key) ? -sortDir : -1;
+    sortKey = key;
+    sortAndRender();
+  });
+});
+
+document.getElementById('search').addEventListener('input', (e) => {
+  const q = e.target.value.toLowerCase();
+  const filtered = LEADS.filter(l =>
+    l.username.toLowerCase().includes(q) ||
+    l.display_name.toLowerCase().includes(q) ||
+    (l.niche||'').toLowerCase().includes(q) ||
+    l.bio.toLowerCase().includes(q)
+  );
+  render(filtered.sort((a,b)=>(b[sortKey]-a[sortKey])||0));
+  updateStats(filtered);
+});
+
+updateStats(LEADS);
+sortAndRender();
+</script>
+</body>
+</html>
